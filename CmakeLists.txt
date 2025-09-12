@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.10)
+project(MatchingEngine)
+
+add_compile_options(-O3 -ffast-math -Wall -Wextra )
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+set( SOURCES
+    src/main.cpp
+)
+
+set( HEADERS
+    include/data_structures/circular_buffer_snapshot.hpp
+    include/data_structures/circular_buffer_snapshot.inl
+    include/data_structures/circular_buffer.hpp
+    include/data_structures/circular_buffer.inl
+    include/data_structures/tick_ladder.hpp
+    include/data_structures/order_book.hpp
+    include/data_structures/order_book.inl
+    include/types/tick_price.hpp
+    include/types/orders.hpp
+    include/types/index.hpp
+)
+
+add_executable(matching_engine ${SOURCES} ${HEADERS})
+
+target_include_directories(matching_engine PRIVATE include)
