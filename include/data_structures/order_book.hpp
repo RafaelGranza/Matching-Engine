@@ -1,31 +1,47 @@
 #pragma once
 
-#include "tick_ladder.hpp"
+#include "price_ladder.hpp"
 
-namespace gume {
+namespace l2e {
 
-    // [TODO] deal with erasing order
-    // [TODO] add templates
+    /**
+     * @brief Central order book for managing bids and asks.
+     * 
+     * The order_book stores orders in two ladders:
+     * - `asks`: ascending price ladder
+     * - `bids`: descending price ladder
+     * 
+     * Market orders are kept separately in `market_asks` and `market_bids`.
+     * 
+     * Design notes:
+     * - Each ladder is a `price_ladder` of `raw_order` snapshots, allowing fast
+     *   access to price levels and order queues.
+     * - Market orders are stored in small circular buffers for immediate execution.
+     * - Spread can be computed as the difference between the top bid and ask.
+     * - [TODO] Add templates for more flexibility.
+     * - [TODO] Handling order erasure.
+     * - [TODO] Integrating market order pushes with book updates.
+    */
     class order_book {
-        tick_ladder<> asks;
-        tick_ladder<256, 100, 256, -1, std::greater<tick_price<100>>> bids;
-        circular_buffer<book_order, 128> market_asks, market_bids;
+        price_ladder<> asks;
+        price_ladder<256, 100, 256, -1, std::greater<price<100>>> bids;
+        circular_buffer<raw_order, 128> market_asks, market_bids;
         
     public:
-        bool bids_snapshot(std::vector<std::pair<tick_price<100>, std::vector<book_order>>> snapshot);
-        bool asks_snapshot(std::vector<std::pair<tick_price<100>, std::vector<book_order>>> snapshot);
+        bool bids_snapshot(std::vector<std::pair<price<100>, std::vector<raw_order>>> snapshot);
+        bool asks_snapshot(std::vector<std::pair<price<100>, std::vector<raw_order>>> snapshot);
         
-        bool push_ask(const tick_price<100>& tick, const book_order& order);
-        bool push_bid(const tick_price<100>& tick, const book_order& order);
+        bool push_ask(const price<100>& tick, const raw_order& order);
+        bool push_bid(const price<100>& tick, const raw_order& order);
         
         // [TODO] esses pushes de mercado e acertar os livros de venda
-        bool push_market_ask(const tick_price<100>& tick, const book_order& order);
-        bool push_market_bid(const tick_price<100>& tick, const book_order& order);
+        bool push_market_ask(const price<100>& tick, const raw_order& order);
+        bool push_market_bid(const price<100>& tick, const raw_order& order);
 
-        bool match_ask(const tick_price<100>& tick, const book_order& order);
-        bool match_bid(const tick_price<100>& tick, const book_order& order);
+        bool match_ask(const price<100>& tick, const raw_order& order);
+        bool match_bid(const price<100>& tick, const raw_order& order);
 
-        constexpr tick_price<100> spread() const;
+        constexpr price<100> spread() const;
 
         friend std::ostream& operator<<(std::ostream& os, order_book& tl) {
             os << "ASKS:" << std::endl << tl.asks << std::endl << "BIDS:" << std::endl << tl.bids;

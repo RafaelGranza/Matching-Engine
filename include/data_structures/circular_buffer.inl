@@ -1,6 +1,6 @@
 #include "circular_buffer.hpp"
 
-namespace gume{
+namespace l2e{
 
     template<typename T, std::size_t MAX_CAPACITY, PRIORITY_LEVEL PRIORITY>
     inline void circular_buffer<T, MAX_CAPACITY, PRIORITY>::pop_front() {

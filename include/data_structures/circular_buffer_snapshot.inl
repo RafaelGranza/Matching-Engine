@@ -1,7 +1,7 @@
 
 #include "circular_buffer_snapshot.hpp"
 
-namespace gume{
+namespace l2e{
 
     template<typename T, std::size_t MAX_CAPACITY, int64_t TIMESTAMP_MARGIN>
     template<bool LOG>

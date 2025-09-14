@@ -10,10 +10,33 @@
 #include <types/index.hpp>
 
 
-namespace gume{
+namespace l2e{
 
-    enum class PRIORITY_LEVEL: uint8_t { NONE, FRONT, BACK };
+    /**
+     * @brief Priority level for insertions in the circular buffer in case the buffer is full.
+    */
+    enum class PRIORITY_LEVEL: uint8_t { 
+        NONE,   ///< No special priority, when the buffer is full it does not insert other elements.
+        FRONT,  ///< Always insert at the front, overwritten the back element when the buffer is full.
+        BACK    ///< Always insert at the back, overwritten the front element when the buffer is full.
+    };
 
+    /**
+     * @brief Fixed-capacity circular buffer.
+     *
+     * This data structure provides O(1) push/pop operations at both ends,
+     * using modular arithmetic over a bounded array.
+     *
+     * @tparam T Element type.
+     * @tparam MAX_CAPACITY Maximum number of elements that can be stored.
+     * @tparam PRIORITY Priority policy for insertion (front/back/none).
+     *
+     * @note The @c index type is heavily optimized for certain powers of two:
+     *       - For 2^8 and 2^16, it uses uint8_t and uint16_t internally,
+     *         avoiding any arithmetic overhead.
+     *       - For other powers of two, it performs modulo operations using bit shifts.
+     *       - For arbitrary sizes of @c MAX_CAPACITY, it falls back to the standard modulo.
+    */
     template<
                 typename T, 
                 std::size_t MAX_CAPACITY = 256, 

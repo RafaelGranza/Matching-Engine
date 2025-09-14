@@ -1,5 +1,5 @@
 #include "data_structures/order_book.hpp"
-#include "types/tick_price.hpp"
+#include "types/price.hpp"
 
 
 #include <iostream>
@@ -15,12 +15,12 @@ int64_t timestamp(){
 }
 
 
-using namespace gume;
+using namespace l2e;
 
 int main() {
-    // gume::circular_buffer_snapshot<gume::tick_price<>, 256, -1> cbs(timestamp());
+    // l2e::circular_buffer_snapshot<l2e::price<>, 256, -1> cbs(timestamp());
     // for(int i = 0; i< 1000; i++) {
-    //     cbs.push(gume::tick_price<>(i), timestamp());
+    //     cbs.push(l2e::price<>(i), timestamp());
     // }
 
     // for(int i = 0; i< 255; i++) {
@@ -28,7 +28,7 @@ int main() {
     //     cbs.pop(timestamp());
     // }
 
-    // cbs.push(gume::tick_price<>(42), timestamp());
+    // cbs.push(l2e::price<>(42), timestamp());
     
     // std::this_thread::sleep_for(std::chrono::seconds(1));
     
@@ -38,16 +38,16 @@ int main() {
     // cbs.pop(t-2);
     // cbs.pop(t+1);
     // cbs.pop(t+2);
-    // cbs.recover_from_snapshot({gume::tick_price<>(1),gume::tick_price<>(2),gume::tick_price<>(3)}, t);
+    // cbs.recover_from_snapshot({l2e::price<>(1),l2e::price<>(2),l2e::price<>(3)}, t);
 
     // std::cout << cbs << std::endl;
     
     
     
     order_book ob;
-    const tick_price<100> tp(10);
-    const book_order bo(0, 7);
-    const book_order bo2(0, 8);
+    const price<100> tp(10);
+    const raw_order bo(0, 7);
+    const raw_order bo2(0, 8);
 
     ob.push_ask(tp, bo);
     ob.push_ask(tp, bo2);
