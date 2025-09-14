@@ -5,7 +5,7 @@
 namespace l2e {
 
     /**
-     * @brief Central order book for managing bids and asks.
+     * @brief A single symbol order book for managing bids and asks.
      * 
      * The order_book stores orders in two ladders:
      * - `asks`: ascending price ladder
